@@ -1,0 +1,65 @@
+# boo-mpp-mcp
+
+MCP server giving AI agents pay-per-call access to crypto/web3 ground-truth data on the MPP / Tempo rail (USDC.e).
+
+Sister package to boo-x402-mcp (same kind of data, x402 on Base). Pick the rail your agent's wallet is funded on.
+
+No API key, no signup. Private key stays on the agent's machine (non-custodial). Built-in spend caps.
+
+Install: npx -y boo-mpp-mcp
+npm: https://www.npmjs.com/package/boo-mpp-mcp
+MCP Registry: io.github.lucle87/boo-mpp-mcp
+
+## Free tools (no wallet needed)
+
+- mpp_list_paid_tools: list every paid tool with its price. Call this first.
+- mpp_spend_status: how much has been spent this session, and the caps.
+
+## Unique to this fleet (no equivalent elsewhere)
+
+- vietnam_crypto_news ($0.02) - what Vietnamese crypto media reports, translated into English. Vietnam is a top-3 crypto adoption market whose media is invisible to English-language agents. Catches regional narratives and regulatory news before they reach the English press.
+- company_registry_lookup ($0.05) - look up a real company in official registries by name or id: GLEIF (global LEI), UK Companies House, US state registries. Verify a counterparty exists as a registered legal entity.
+
+## Paid tools
+
+### Safety
+- token_rugcheck ($0.01-0.02) - GO/CAUTION/DANGER verdict. Chains: solana, rhchain.
+- wallet_risk ($0.01) - risk profile for a wallet: activity, exposure, flags.
+- wallet_sanctions ($0.01) - OFAC sanctions screen.
+
+### Token data
+- token_price ($0.01) - price, liquidity, 24h volume, FDV, market cap.
+- token_supply ($0.01) - total supply, circulating supply, decimals.
+- token_snapshot ($0.015) - price + supply + safety in one call.
+
+### Market and DeFi
+- fear_greed ($0.005) - Crypto Fear & Greed index. No input.
+- gas_oracle ($0.005) - gas prices on an EVM chain.
+- ens_resolve ($0.005) - ENS name to address, or reverse.
+- defi_tvl ($0.01) - TVL for a DeFi protocol.
+- defi_yields ($0.01) - yield/farming opportunities.
+- chain_tvl ($0.01) - TVL per blockchain.
+- stablecoin_peg ($0.01) - stablecoin peg status, detects depegs.
+- derivatives_funding ($0.01) - perp funding rates and open interest.
+
+### Robinhood Chain (new L2, chain_id 4663)
+- rhchain_health ($0.005) - network health: block, block time, gas, tx counts.
+- rhchain_wallet ($0.01) - wallet snapshot: balance, tx count, scam flags.
+- rhchain_wallet_score ($0.01) - activity score 0-100 and tier.
+- rhchain_token_screener ($0.008) - screen tokens incl. tokenized Stock Tokens.
+- rhchain_token_detail ($0.008) - holders, supply, price, market cap.
+- rhchain_tx ($0.005) - transaction lookup by hash.
+- rhchain_trending ($0.008) - trending tokens by 24h volume.
+- rhchain_burn ($0.005) - burned amount and % of supply.
+
+## Payment
+
+MPP on Tempo. USDC.e. The wallet signs locally per call.
+
+## Spend caps
+
+MAX_USD_PER_CALL (default 0.05) and MAX_USD_TOTAL (default 5) are enforced in code before the wallet signs.
+
+## Data
+
+Public, verifiable sources: Blockscout, RPC, DEX pairs, DefiLlama, GoPlus, GLEIF. Read-only. NOT investment advice.

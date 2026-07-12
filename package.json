@@ -9,7 +9,10 @@
   },
   "files": [
     "build",
-    "README.md"
+    "README.md",
+    "llms.txt",
+    "smithery.yaml",
+    "glama.json"
   ],
   "scripts": {
     "build": "tsc && node -e \"require('fs').chmodSync('build/index.js', 0o755)\"",
