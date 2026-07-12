@@ -1,6 +1,6 @@
 {
   "name": "boo-mpp-mcp",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "mcpName": "io.github.lucle87/boo-mpp-mcp",
   "description": "Pay-per-call crypto data for AI agents. USDC.e on Tempo via MPP. No API key.",
   "type": "module",
